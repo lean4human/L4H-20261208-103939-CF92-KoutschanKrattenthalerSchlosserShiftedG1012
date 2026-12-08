@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-103939-CF92-KoutschanKrattenthalerSchlosserShiftedG1012",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 3$, the following identity is conjectured to hold.\n\n$$\nG_{2,1,2,0}(n)=2\\,G_{7,4,7,-1}(n-1).\n$$",
+          "title": "Koutschan–Krattenthaler–Schlosser Conjecture 23, equation (10.12) on shifted determinants",
+          "value": "The identity reduces one shifted binomial determinant of order $n$ to twice another of order $n-1$. A formula for either family determines the other on the corresponding range."
+        },
+        "zh": {
+          "statement": "猜想对每个整数 $n\\ge 3$，下列恒等式成立。\n\n$$\nG_{2,1,2,0}(n)=2\\,G_{7,4,7,-1}(n-1).\n$$",
+          "title": "Koutschan–Krattenthaler–Schlosser 猜想 23 的式 (10.12)：带平移参数的行列式恒等式",
+          "value": "这个恒等式将一个 $n$ 阶带平移参数的二项式系数行列式化为另一个 $n-1$ 阶行列式的两倍。任一族的求值公式都可在相应范围内给出另一族的值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Christoph Koutschan",
+          "Christian Krattenthaler",
+          "Michael J. Schlosser"
+        ],
+        "locator": "arXiv:2401.08481v1, §10, Conjecture 23, equation (10.12), p. 33. The determinant is defined on p. 32 and the binomial convention in equation (1.2) on p. 1.",
+        "path": "README.md",
+        "prior_credit": "Koutschan, Krattenthaler, and Schlosser posed the identity in the cited preprint. TrureTuring proves its full stated range at revision 319003fd4fb142c40fd66dcc33ac1295944461b1, in D5.S1.Recurrence.Algebraic.KoutschanKrattenthalerSchlosserShiftedG.result.",
+        "revision": "69bbdec504f023ac1052f5f0d91728170e3396f7",
+        "sha256": "aed5b008039d7a7687d3b3a8d4798714f2fee79e7053d7bbfc470ed1d390a185"
+      },
+      "state": "preparing",
+      "target_digest": "1e9ee18925603fc6c9f873c94f4b270e44870f3a3b702213382d1c07247e9795"
+    }
+  }
 }
