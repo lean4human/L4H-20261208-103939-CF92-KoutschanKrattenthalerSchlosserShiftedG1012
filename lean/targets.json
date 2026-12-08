@@ -24,6 +24,30 @@
           "value": "这个恒等式将一个 $n$ 阶带平移参数的二项式系数行列式化为另一个 $n-1$ 阶行列式的两倍。任一族的求值公式都可在相应范围内给出另一族的值。"
         }
       },
+      "review": {
+        "boundary_cases": "The size n = 3 is included and its right-hand determinant has order 2. The hypothesis ensures natural subtraction by one is exact. The binomial is zero for negative lower indices and one for lower index zero.",
+        "correspondence": {
+          "conclusion": "For every admissible size, the (2,1,2,0) determinant is twice the (7,4,7,−1) determinant of order n−1.",
+          "correspondence": "Fin n represents precisely the row and column indices 0 through n−1. Rational arithmetic realizes the integer powers and binomial divisions exactly. The two tuples, factor and order reduction match their source values.",
+          "definitions": "Equation (1.2) uses the falling factorial divided by the factorial for nonnegative lower index and zero otherwise. Section 10 defines G with zero-based indices and the two shifted binomial terms, with 2 raised to i+β multiplying the first.",
+          "hypotheses": "The target quantifies over every natural matrix size n with 3 ≤ n, equivalent to the paper's integer sizes n ≥ 3.",
+          "reviewer": "site-review-FYGAe4jiFZgJrCVppvp0PY48cfxiuytkwHgm0FafFQE",
+          "scope": "The single equality (10.12) is the target. The neighboring chains (10.10) and (10.11) and the product evaluation (10.9) ask separate questions.",
+          "source_statement": "arXiv:2401.08481v1, §10, Conjecture 23, equation (10.12), printed and PDF page 33."
+        },
+        "dependencies": "The target uses Mathlib's Matrix.Determinant.Basic and RingTheory.Binomial. The fixed TrureTuring proof module uses only Mathlib imports.",
+        "domains": "The sizes are natural, the four shifts and exponent are integral, and all matrix entries are rational.",
+        "evidence": {
+          "audit_sha256": "4df0e3cb1a6de4d9f6de10c0409299339b1bc91b9ee066bbe616c6dcf6d0586e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "518e4c92f52e03395776c8d3e4bdde9d07848999cd1589686cfa71f921bcd625"
+        },
+        "nonvacuity": "The hypothesis is witnessed by n = 3. Every admissible size gives two finite square matrices and the rational factorial denominator is positive for every nonnegative lower index.",
+        "preparer": "site-publication-69bbdec504f023ac1052f5f0d91728170e3396f7",
+        "reviewer": "site-review-FYGAe4jiFZgJrCVppvp0PY48cfxiuytkwHgm0FafFQE",
+        "source_sha256": "aed5b008039d7a7687d3b3a8d4798714f2fee79e7053d7bbfc470ed1d390a185",
+        "target_digest": "1e9ee18925603fc6c9f873c94f4b270e44870f3a3b702213382d1c07247e9795"
+      },
       "source": {
         "authors": [
           "Christoph Koutschan",
@@ -36,7 +60,7 @@
         "revision": "69bbdec504f023ac1052f5f0d91728170e3396f7",
         "sha256": "aed5b008039d7a7687d3b3a8d4798714f2fee79e7053d7bbfc470ed1d390a185"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1e9ee18925603fc6c9f873c94f4b270e44870f3a3b702213382d1c07247e9795"
     }
   }
