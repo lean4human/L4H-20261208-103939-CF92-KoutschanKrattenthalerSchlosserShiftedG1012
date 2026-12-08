@@ -1,0 +1,89 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $x\\in\\mathbb{Q}$ and $p\\in\\mathbb{Z}$, use the generalized binomial coefficient of equation (1.2).\n\n$$\n\\binom{x}{p}=\n\\begin{cases}\n\\dfrac{\\prod_{k=0}^{p-1}(x-k)}{p!}, & p\\ge 0,\\\\\n0, & p<0.\n\\end{cases}\n$$\n\nThe empty product for $p=0$ equals $1$.",
+      "id": "binomial-convention",
+      "lean_fragment": "noncomputable def ShiftedG1012.binom (x : ℚ) (p : ℤ) : ℚ :=\n  if p < 0 then 0 else Ring.choose x p.toNat",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For integer shifts $\\alpha,\\beta,\\gamma,\\delta$ and positive integer $m$, let the determinant over the rationals be given by\n\n$$\nG_{\\alpha,\\beta,\\gamma,\\delta}(m)\n=\\det_{0\\le i,j\\le m-1}\n\\left(\n  2^{i+\\beta}\\binom{i+4j+\\gamma}{4j+\\alpha}\n  +\\binom{-i+4j+\\delta}{4j+\\alpha}\n\\right).\n$$",
+      "id": "determinant-definition",
+      "lean_fragment": "noncomputable def ShiftedG1012.G (α β γ δ : ℤ) (n : ℕ) : ℚ :=\n  (Matrix.of fun i j : Fin n =>\n    (2 : ℚ) ^ ((i : ℤ) + β) *\n      ShiftedG1012.binom ((i : ℚ) + 4 * (j : ℚ) + γ) (4 * (j : ℤ) + α) +\n    ShiftedG1012.binom (-(i : ℚ) + 4 * (j : ℚ) + δ) (4 * (j : ℤ) + α)).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 3$, the following identity is conjectured to hold.\n\n$$\nG_{2,1,2,0}(n)=2\\,G_{7,4,7,-1}(n-1).\n$$",
+      "id": "identity-10-12",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → ShiftedG1012.G 2 1 2 0 n = 2 * ShiftedG1012.G 7 4 7 (-1) (n - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-69bbdec504f023ac1052f5f0d91728170e3396f7",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target states the exact determinant identity of equation (10.12) for every n ≥ 3.",
+      "credit": "Christoph Koutschan, Christian Krattenthaler and Michael J. Schlosser posed the identity in arXiv:2401.08481v1 on 16 January 2024. TrureTuring proves the complete identity in D5.S1.Recurrence.Algebraic.KoutschanKrattenthalerSchlosserShiftedG.result at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "Section 10 studies binomial determinants with 4j in the entries and four integer shifts. This identity relates two of the families at consecutive sizes.",
+      "statement": "For every integer $n\\ge 3$, the following identity is conjectured to hold.\n\n$$\nG_{2,1,2,0}(n)=2\\,G_{7,4,7,-1}(n-1).\n$$",
+      "title": "Koutschan–Krattenthaler–Schlosser Conjecture 23, equation (10.12) on shifted determinants"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 目标给出对每个 n ≥ 3 成立的式 (10.12)，保留系数 2、四元参数和右侧阶数 n−1。",
+      "credit": "Christoph Koutschan、Christian Krattenthaler 和 Michael J. Schlosser 于 2024 年 1 月 16 日在 arXiv:2401.08481v1 提出该恒等式。TrureTuring 的固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 中，D5.S1.Recurrence.Algebraic.KoutschanKrattenthalerSchlosserShiftedG.result 证明了完整范围。",
+      "motivation": "论文第 10 节研究矩阵元含 4j 和四个整数平移参数的二项式系数行列式。此式关联相邻阶数的两个行列式族。",
+      "statement": "猜想对每个整数 $n\\ge 3$，下列恒等式成立。\n\n$$\nG_{2,1,2,0}(n)=2\\,G_{7,4,7,-1}(n-1).\n$$",
+      "title": "Koutschan–Krattenthaler–Schlosser 猜想 23 的式 (10.12)：带平移参数的行列式恒等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-103939-CF92-KoutschanKrattenthalerSchlosserShiftedG1012",
+  "review_scope": {
+    "boundary_cases": "The size n = 3 is included and its right-hand determinant has order 2. The hypothesis ensures natural subtraction by one is exact. The binomial is zero for negative lower indices and one for lower index zero.",
+    "correspondence": {
+      "conclusion": "For every admissible size, the (2,1,2,0) determinant is twice the (7,4,7,−1) determinant of order n−1.",
+      "correspondence": "Fin n represents precisely the row and column indices 0 through n−1. Rational arithmetic realizes the integer powers and binomial divisions exactly. The two tuples, factor and order reduction match their source values.",
+      "definitions": "Equation (1.2) uses the falling factorial divided by the factorial for nonnegative lower index and zero otherwise. Section 10 defines G with zero-based indices and the two shifted binomial terms, with 2 raised to i+β multiplying the first.",
+      "hypotheses": "The target quantifies over every natural matrix size n with 3 ≤ n, equivalent to the paper's integer sizes n ≥ 3.",
+      "reviewer": "site-review-FYGAe4jiFZgJrCVppvp0PY48cfxiuytkwHgm0FafFQE",
+      "scope": "The single equality (10.12) is the target. The neighboring chains (10.10) and (10.11) and the product evaluation (10.9) ask separate questions.",
+      "source_statement": "arXiv:2401.08481v1, §10, Conjecture 23, equation (10.12), printed and PDF page 33."
+    },
+    "dependencies": "The target uses Mathlib's Matrix.Determinant.Basic and RingTheory.Binomial. The fixed TrureTuring proof module uses only Mathlib imports.",
+    "domains": "The sizes are natural, the four shifts and exponent are integral, and all matrix entries are rational.",
+    "nonvacuity": "The hypothesis is witnessed by n = 3. Every admissible size gives two finite square matrices and the rational factorial denominator is positive for every nonnegative lower index.",
+    "preparer": "site-publication-69bbdec504f023ac1052f5f0d91728170e3396f7",
+    "reviewer": "site-review-FYGAe4jiFZgJrCVppvp0PY48cfxiuytkwHgm0FafFQE",
+    "source_sha256": "aed5b008039d7a7687d3b3a8d4798714f2fee79e7053d7bbfc470ed1d390a185",
+    "target_digest": "1e9ee18925603fc6c9f873c94f4b270e44870f3a3b702213382d1c07247e9795"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Christoph Koutschan",
+      "Christian Krattenthaler",
+      "Michael J. Schlosser"
+    ],
+    "locator": "arXiv:2401.08481v1, §10, Conjecture 23, equation (10.12), p. 33. The determinant is defined on p. 32 and the binomial convention in equation (1.2) on p. 1.",
+    "path": "README.md",
+    "prior_credit": "Koutschan, Krattenthaler, and Schlosser posed the identity in the cited preprint. TrureTuring proves its full stated range at revision 319003fd4fb142c40fd66dcc33ac1295944461b1, in D5.S1.Recurrence.Algebraic.KoutschanKrattenthalerSchlosserShiftedG.result.",
+    "revision": "69bbdec504f023ac1052f5f0d91728170e3396f7",
+    "sha256": "aed5b008039d7a7687d3b3a8d4798714f2fee79e7053d7bbfc470ed1d390a185"
+  },
+  "source_digest": "aed5b008039d7a7687d3b3a8d4798714f2fee79e7053d7bbfc470ed1d390a185",
+  "sources": {
+    "README.md": {
+      "sha256": "aed5b008039d7a7687d3b3a8d4798714f2fee79e7053d7bbfc470ed1d390a185"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.RingTheory.Binomial\n\n/-- Generalized binomial coefficient with the convention of equation (1.2). -/\nnoncomputable def ShiftedG1012.binom (x : ℚ) (p : ℤ) : ℚ :=\n  if p < 0 then 0 else Ring.choose x p.toNat\n\n/-- The determinant in Section 10 with integer shifts and zero-based indices. -/\nnoncomputable def ShiftedG1012.G (α β γ δ : ℤ) (n : ℕ) : ℚ :=\n  (Matrix.of fun i j : Fin n =>\n    (2 : ℚ) ^ ((i : ℤ) + β) *\n      ShiftedG1012.binom ((i : ℚ) + 4 * (j : ℚ) + γ) (4 * (j : ℤ) + α) +\n    ShiftedG1012.binom (-(i : ℚ) + 4 * (j : ℚ) + δ) (4 * (j : ℤ) + α)).det\n\n/-- Koutschan, Krattenthaler and Schlosser, Conjecture 23, equation (10.12). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → ShiftedG1012.G 2 1 2 0 n = 2 * ShiftedG1012.G 7 4 7 (-1) (n - 1)\n",
+    "state": "preparing",
+    "target_digest": "1e9ee18925603fc6c9f873c94f4b270e44870f3a3b702213382d1c07247e9795"
+  },
+  "target_id": "proposition"
+}

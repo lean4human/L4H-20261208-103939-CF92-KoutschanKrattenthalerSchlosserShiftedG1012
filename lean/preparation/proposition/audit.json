@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The size n = 3 is included and its right-hand determinant has order 2. The hypothesis ensures natural subtraction by one is exact. The binomial is zero for negative lower indices and one for lower index zero.",
+      "clause": "binomial-convention",
+      "conclusion": "The two branches reproduce equation (1.2).",
+      "definitions": "Ring.choose x p.toNat is the falling product divided by p! for p ≥ 0. The conditional gives zero for p < 0.",
+      "dependencies": "The target uses Mathlib's Matrix.Determinant.Basic and RingTheory.Binomial. The fixed TrureTuring proof module uses only Mathlib imports.",
+      "hypotheses": "The only condition for the falling product branch is p ≥ 0.",
+      "nonvacuity": "The hypothesis is witnessed by n = 3. Every admissible size gives two finite square matrices and the rational factorial denominator is positive for every nonnegative lower index.",
+      "quantifiers": "Rational x and integer p suffice for every entry of these matrices.",
+      "scope_and_credit": "Christoph Koutschan, Christian Krattenthaler and Michael J. Schlosser posed the identity in arXiv:2401.08481v1 on 16 January 2024. TrureTuring proves the complete identity in D5.S1.Recurrence.Algebraic.KoutschanKrattenthalerSchlosserShiftedG.result at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size n = 3 is included and its right-hand determinant has order 2. The hypothesis ensures natural subtraction by one is exact. The binomial is zero for negative lower indices and one for lower index zero.",
+      "clause": "determinant-definition",
+      "conclusion": "Taking Matrix.det reproduces the four-parameter G of Section 10.",
+      "definitions": "Matrix.of builds the stated rational entries. The first exponent is i+β and the two upper indices are i+4j+γ and −i+4j+δ. Both lower indices are 4j+α.",
+      "dependencies": "The target uses Mathlib's Matrix.Determinant.Basic and RingTheory.Binomial. The fixed TrureTuring proof module uses only Mathlib imports.",
+      "hypotheses": "The determinant orders occurring here are positive. The search intervals describe experiments.",
+      "nonvacuity": "The hypothesis is witnessed by n = 3. Every admissible size gives two finite square matrices and the rational factorial denominator is positive for every nonnegative lower index.",
+      "quantifiers": "The four shifts are integers and both zero-based indices range independently over Fin n.",
+      "scope_and_credit": "Christoph Koutschan, Christian Krattenthaler and Michael J. Schlosser posed the identity in arXiv:2401.08481v1 on 16 January 2024. TrureTuring proves the complete identity in D5.S1.Recurrence.Algebraic.KoutschanKrattenthalerSchlosserShiftedG.result at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size n = 3 is included and its right-hand determinant has order 2. The hypothesis ensures natural subtraction by one is exact. The binomial is zero for negative lower indices and one for lower index zero.",
+      "clause": "identity-10-12",
+      "conclusion": "For every admissible size, the (2,1,2,0) determinant is twice the (7,4,7,−1) determinant of order n−1.",
+      "definitions": "The left tuple is (2,1,2,0). The right tuple retains the negative final shift (7,4,7,−1).",
+      "dependencies": "The target uses Mathlib's Matrix.Determinant.Basic and RingTheory.Binomial. The fixed TrureTuring proof module uses only Mathlib imports.",
+      "hypotheses": "The only hypothesis is 3 ≤ n.",
+      "nonvacuity": "The hypothesis is witnessed by n = 3. Every admissible size gives two finite square matrices and the rational factorial denominator is positive for every nonnegative lower index.",
+      "quantifiers": "The target quantifies over every natural matrix size n with 3 ≤ n, equivalent to the paper's integer sizes n ≥ 3.",
+      "scope_and_credit": "Christoph Koutschan, Christian Krattenthaler and Michael J. Schlosser posed the identity in arXiv:2401.08481v1 on 16 January 2024. TrureTuring proves the complete identity in D5.S1.Recurrence.Algebraic.KoutschanKrattenthalerSchlosserShiftedG.result at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "518e4c92f52e03395776c8d3e4bdde9d07848999cd1589686cfa71f921bcd625",
+  "repository": "lean4human/L4H-20261208-103939-CF92-KoutschanKrattenthalerSchlosserShiftedG1012",
+  "reviewer_operation": "site-review-FYGAe4jiFZgJrCVppvp0PY48cfxiuytkwHgm0FafFQE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared equation (1.2) on page 1, the definition of G on page 32, and Conjecture 23 on page 33 with the decoded English and Chinese publication, the frozen manuscript, and the registered Lean source. The target includes the complete two-term equation (10.12) for every n ≥ 3, with its exact coefficient, integer shifts and change of size. The nearby Proposition 22 proves a different identity with the same right-hand family, and (10.9) independently asks for a product evaluation of the left-hand family. The authors explicitly present equation (10.12) as conjectural. The later fixed TrureTuring declaration has the same universally quantified proposition.",
+  "source_digest": "aed5b008039d7a7687d3b3a8d4798714f2fee79e7053d7bbfc470ed1d390a185",
+  "target_id": "proposition"
+}
